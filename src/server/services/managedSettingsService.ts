@@ -14,7 +14,7 @@ export class ManagedSettingsService {
   }
 
   private getSettingsPath(): string {
-    return path.join(this.getConfigDir(), 'cc-haha', 'settings.json')
+    return path.join(this.getConfigDir(), 'ga', 'settings.json')
   }
 
   private async withWriteLock<T>(

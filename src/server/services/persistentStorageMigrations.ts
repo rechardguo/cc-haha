@@ -161,7 +161,7 @@ async function migrateJsonEntry(
 
 async function runPersistentStorageMigrations(configDir: string): Promise<MigrationReport> {
   const report: MigrationReport = { migratedEntries: [], failures: [] }
-  const ccHahaDir = path.join(configDir, 'cc-haha')
+  const ccHahaDir = path.join(configDir, 'ga')
 
   await migrateJsonEntry(
     path.join(ccHahaDir, 'providers.json'),

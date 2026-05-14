@@ -33,7 +33,7 @@ describe('persistent storage upgrade migrations', () => {
   })
 
   test('migrates legacy providers index and writes a backup before changing it', async () => {
-    const ccHahaDir = path.join(tempDir, 'cc-haha')
+    const ccHahaDir = path.join(tempDir, 'ga')
     await fs.mkdir(ccHahaDir, { recursive: true })
     await fs.writeFile(
       path.join(ccHahaDir, 'providers.json'),
@@ -107,7 +107,7 @@ describe('persistent storage upgrade migrations', () => {
   })
 
   test('quarantines malformed managed settings instead of blocking startup', async () => {
-    const ccHahaDir = path.join(tempDir, 'cc-haha')
+    const ccHahaDir = path.join(tempDir, 'ga')
     await fs.mkdir(ccHahaDir, { recursive: true })
     await fs.writeFile(path.join(ccHahaDir, 'settings.json'), '{"env":', 'utf-8')
 

@@ -186,7 +186,7 @@ export class ProviderService {
   }
 
   private getCcHahaDir(): string {
-    return path.join(this.getConfigDir(), 'cc-haha')
+    return path.join(this.getConfigDir(), 'ga')
   }
 
   private getIndexPath(): string {

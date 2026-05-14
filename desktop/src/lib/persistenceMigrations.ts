@@ -7,10 +7,10 @@ type DesktopMigrationReport = {
 
 type StorageLike = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 
-const TAB_STORAGE_KEY = 'cc-haha-open-tabs'
-const SESSION_RUNTIME_STORAGE_KEY = 'cc-haha-session-runtime'
-const THEME_STORAGE_KEY = 'cc-haha-theme'
-const LOCALE_STORAGE_KEY = 'cc-haha-locale'
+const TAB_STORAGE_KEY = 'ga-open-tabs'
+const SESSION_RUNTIME_STORAGE_KEY = 'ga-session-runtime'
+const THEME_STORAGE_KEY = 'ga-theme'
+const LOCALE_STORAGE_KEY = 'ga-locale'
 
 function readJson(storage: StorageLike, key: string): unknown {
   const raw = storage.getItem(key)

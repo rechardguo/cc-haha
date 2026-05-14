@@ -34,7 +34,7 @@ describe('Real Provider Configs', () => {
 
   // Helper: read the Haha-specific settings file
   async function readCcHahaSettings(): Promise<Record<string, unknown>> {
-    const raw = await fs.readFile(path.join(tmpDir, 'cc-haha', 'settings.json'), 'utf-8')
+    const raw = await fs.readFile(path.join(tmpDir, 'ga', 'settings.json'), 'utf-8')
     return JSON.parse(raw)
   }
 
@@ -132,9 +132,9 @@ describe('Real Provider Configs', () => {
 
   test('cc-haha/settings.json 保留已有字段', async () => {
     // 预写一个有内容的 cc-haha/settings.json（模拟用户已有配置）
-    await fs.mkdir(path.join(tmpDir, 'cc-haha'), { recursive: true })
+    await fs.mkdir(path.join(tmpDir, 'ga'), { recursive: true })
     await fs.writeFile(
-      path.join(tmpDir, 'cc-haha', 'settings.json'),
+      path.join(tmpDir, 'ga', 'settings.json'),
       JSON.stringify({
         customField: 'should_be_preserved',
         env: {

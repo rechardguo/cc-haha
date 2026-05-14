@@ -119,8 +119,8 @@ describe('Settings > Diagnostics tab', () => {
     })
     diagnosticsApiMock.exportBundle.mockResolvedValue({
       bundle: {
-        path: '/tmp/claude/cc-haha/diagnostics/exports/cc-haha-diagnostics.tar.gz',
-        fileName: 'cc-haha-diagnostics.tar.gz',
+        path: '/tmp/claude/cc-haha/diagnostics/exports/ga-diagnostics.tar.gz',
+        fileName: 'ga-diagnostics.tar.gz',
         bytes: 1024,
       },
     })
@@ -128,8 +128,8 @@ describe('Settings > Diagnostics tab', () => {
     diagnosticsApiMock.clear.mockResolvedValue({ ok: true })
     doctorRepairMock.runDoctorRepair.mockResolvedValue({
       local: {
-        removedKeys: ['cc-haha-open-tabs', 'cc-haha-session-runtime'],
-        missingKeys: ['cc-haha-theme', 'cc-haha-locale', 'cc-haha.persistence.schemaVersion'],
+        removedKeys: ['ga-open-tabs', 'ga-session-runtime'],
+        missingKeys: ['ga-theme', 'ga-locale', 'cc-haha.persistence.schemaVersion'],
         failedKeys: [],
       },
       server: {
@@ -165,7 +165,7 @@ describe('Settings > Diagnostics tab', () => {
     await waitFor(() => {
       expect(diagnosticsApiMock.exportBundle).toHaveBeenCalled()
     })
-    expect(await screen.findByText('/tmp/claude/cc-haha/diagnostics/exports/cc-haha-diagnostics.tar.gz')).toBeInTheDocument()
+    expect(await screen.findByText('/tmp/claude/cc-haha/diagnostics/exports/ga-diagnostics.tar.gz')).toBeInTheDocument()
   })
 
   it('copies the recent error summary with the legacy clipboard fallback', async () => {
@@ -209,9 +209,9 @@ describe('Settings > Diagnostics tab', () => {
   })
 
   it('runs Doctor from Diagnostics without clearing unrelated desktop state', async () => {
-    window.localStorage.setItem('cc-haha-open-tabs', '{"activeTabId":"__settings__"}')
-    window.localStorage.setItem('cc-haha-theme', 'dark')
-    window.localStorage.setItem('cc-haha-chat-history', 'keep')
+    window.localStorage.setItem('ga-open-tabs', '{"activeTabId":"__settings__"}')
+    window.localStorage.setItem('ga-theme', 'dark')
+    window.localStorage.setItem('ga-chat-history', 'keep')
 
     render(<Settings />)
 
@@ -224,6 +224,6 @@ describe('Settings > Diagnostics tab', () => {
 
     const toasts = useUIStore.getState().toasts
     expect(toasts[toasts.length - 1]?.message).toContain('Doctor')
-    expect(window.localStorage.getItem('cc-haha-chat-history')).toBe('keep')
+    expect(window.localStorage.getItem('ga-chat-history')).toBe('keep')
   })
 })
