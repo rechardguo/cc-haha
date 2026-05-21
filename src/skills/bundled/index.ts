@@ -1,6 +1,8 @@
 import { feature } from 'bun:bundle'
 import { shouldAutoEnableClaudeInChrome } from 'src/utils/claudeInChrome/setup.js'
 
+declare function require(moduleName: string): any
+
 /**
  * Initialize all bundled skills.
  * Called at startup to register skills that ship with the CLI.

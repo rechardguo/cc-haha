@@ -224,9 +224,11 @@ export class ConversationService {
     // 工作目录就变成 `/`。把 CALLER_DIR / PWD 显式覆盖成 workDir，preload.ts
     // chdir 后落到正确目录。
     //
+    console.log(options)
     const childEnv = await this.buildChildEnv(launchWorkDir, sdkUrl, options)
 
     let proc: ReturnType<typeof Bun.spawn>
+    console.log(`[ConversationService] CLI spawn args:`, args)
     try {
       proc = Bun.spawn(args, {
         cwd: launchWorkDir,
@@ -861,11 +863,30 @@ export class ConversationService {
       'CLAUDE_CODE_MODEL_CONTEXT_WINDOWS',
     ] as const
 
-    const cleanEnv = { ...process.env }
+    const cleanEnv = { ...process.env } as Record<string, string>
     delete cleanEnv.CLAUDE_CODE_OAUTH_TOKEN
-    if (this.shouldStripInheritedProviderEnv(options?.providerId)) {
+    // Debug: log why stripping is triggered
+    const stripReason = this.shouldStripInheritedProviderEnv(options?.providerId)
+    console.log(`[ConversationService] shouldStripInheritedProviderEnv:`, stripReason, 'providerId:', options?.providerId)
+    if (stripReason) {
       for (const key of PROVIDER_ENV_KEYS) {
         delete cleanEnv[key]
+      }
+      // Re-inject from ga/settings.json so CLI subprocess still has credentials
+      try {
+        const configDir = process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude')
+        const gaSettingsPath = path.join(configDir, 'ga', 'settings.json')
+        const raw = fs.readFileSync(gaSettingsPath, 'utf-8')
+        const parsed = JSON.parse(raw) as { env?: Record<string, string> }
+        const gaEnv = parsed.env ?? {}
+        for (const key of PROVIDER_ENV_KEYS) {
+          if (typeof gaEnv[key] === 'string' && gaEnv[key]!.trim().length > 0) {
+            cleanEnv[key] = gaEnv[key]!
+          }
+        }
+        console.log(`[ConversationService] Re-injected env from ga/settings.json, ANTHROPIC_AUTH_TOKEN:`, cleanEnv.ANTHROPIC_AUTH_TOKEN ? '(set)' : '(missing)')
+      } catch (err) {
+        console.warn(`[ConversationService] Failed to re-inject ga/settings.json env:`, err)
       }
     }
 
@@ -1042,7 +1063,7 @@ export class ConversationService {
       cliPath: process.env.CLAUDE_CLI_PATH,
       execPath: process.execPath,
     })
-
+    console.log('[conversationService] resolveCliArgs:', launcher)
     if (!launcher) {
       if (process.platform === 'win32') {
         return [
